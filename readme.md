@@ -17,9 +17,13 @@ docker compose up -d
 cd backend
 python -m venv venv
 source venv/bin/activate          # Windows: venv\Scripts\activate (.\venv\Scripts\Activate.ps1)
+# if there is any error while the activation policy use: (Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser) 
 pip install -r requirements.txt
 cp .env.example .env
 # → Edit .env and add your LLM_API_KEY
 
 # 3. Run backend
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+
+pip install sqlglot # sql parser 
